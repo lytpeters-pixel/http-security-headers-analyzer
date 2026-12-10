@@ -1,0 +1,42 @@
+{
+  "source": "capture",
+  "http_status": null,
+  "checks": [
+    {
+      "name": "Content-Security-Policy",
+      "status": "review",
+      "observation": "Header observed. Review its policy for this application.",
+      "recommendation": "Deploy an enforcing policy and verify required script and resource sources."
+    },
+    {
+      "name": "Framing policy",
+      "status": "pass",
+      "observation": "Found an enforced restrictive frame-ancestors directive.",
+      "recommendation": ""
+    },
+    {
+      "name": "Strict-Transport-Security",
+      "status": "not_applicable",
+      "observation": "HSTS is evaluated on HTTPS responses.",
+      "recommendation": ""
+    },
+    {
+      "name": "X-Content-Type-Options",
+      "status": "pass",
+      "observation": "Value meets the baseline.",
+      "recommendation": ""
+    },
+    {
+      "name": "Referrer-Policy",
+      "status": "pass",
+      "observation": "Value meets the baseline.",
+      "recommendation": ""
+    },
+    {
+      "name": "Permissions-Policy",
+      "status": "review",
+      "observation": "Header observed. Review its policy for this application.",
+      "recommendation": "Review which browser features this page and its frames require."
+    }
+  ]
+}

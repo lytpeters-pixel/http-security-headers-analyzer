@@ -1,0 +1,42 @@
+{
+  "source": "capture",
+  "http_status": null,
+  "checks": [
+    {
+      "name": "Content-Security-Policy",
+      "status": "missing",
+      "observation": "No nonempty header value observed.",
+      "recommendation": "Deploy an enforcing policy and verify required script and resource sources."
+    },
+    {
+      "name": "Framing policy",
+      "status": "missing",
+      "observation": "Header absent.",
+      "recommendation": "Set CSP frame-ancestors to the approved embedding policy."
+    },
+    {
+      "name": "Strict-Transport-Security",
+      "status": "pass",
+      "observation": "max-age meets this project's one-year baseline.",
+      "recommendation": ""
+    },
+    {
+      "name": "X-Content-Type-Options",
+      "status": "missing",
+      "observation": "Header absent.",
+      "recommendation": "Send nosniff and verify MIME types."
+    },
+    {
+      "name": "Referrer-Policy",
+      "status": "missing",
+      "observation": "Header absent.",
+      "recommendation": "Choose a referrer policy that minimizes cross-origin URL disclosure."
+    },
+    {
+      "name": "Permissions-Policy",
+      "status": "missing",
+      "observation": "No nonempty header value observed.",
+      "recommendation": "Review which browser features this page and its frames require."
+    }
+  ]
+}
