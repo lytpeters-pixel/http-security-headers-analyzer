@@ -59,3 +59,18 @@ AI-assisted implementation, documentation, and local test execution for Peter Ol
 - [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html)
 - [MDN on HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security)
 - [MDN on CSP frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)
+
+## Upgrade verification
+
+The upgrade keeps the original JSON shape and adds a self-contained, escaped HTML view. CSP reporting distinguishes report-only evidence from an enforcing policy and calls out broad script settings for review. Browser enforcement still requires browser evidence.
+
+```sh
+python3 -m headers_analyzer --file lab/hardened.headers --scheme http --format html > header-review.html
+```
+
+```mermaid
+flowchart LR
+    A[Saved response or loopback GET] --> B[Case-insensitive header parser] --> C[Policy checks] --> D[Text JSON or HTML report]
+```
+
+[Current test transcript](evidence/test-run.txt)
