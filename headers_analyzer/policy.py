@@ -94,6 +94,25 @@ def check_presence(name, values, remediation):
     return Check(name, "review", "Header observed. Review its policy for this application.", remediation)
 
 
+def check_csp(values, report_only):
+    name = "Content-Security-Policy"
+    remedy = "Deploy an enforcing policy and verify required script and resource sources."
+    if not any(values):
+        observation = "Only report-only policy observed." if any(report_only) else "No nonempty header value observed."
+        return Check(name, "missing", observation, remedy)
+    executable_directives = {"script-src", "script-src-elem", "script-src-attr", "default-src"}
+    relevant = []
+    for field in values:
+        for policy in field.split(","):
+            for directive in policy.split(";"):
+                tokens = directive.lower().split()
+                if tokens and tokens[0] in executable_directives:
+                    relevant.extend(tokens[1:])
+    if "'unsafe-eval'" in relevant or "'unsafe-inline'" in relevant or "*" in relevant:
+        return Check(name, "review", "A broad script source or execution keyword needs context review.", remedy)
+    return Check(name, "review", "Header observed. Review its policy for this application.", remedy)
+
+
 def analyze(fields: Iterable, https: bool):
     values = defaultdict(list)
     for name, value in fields:
@@ -101,8 +120,7 @@ def analyze(fields: Iterable, https: bool):
 
     csp = values["content-security-policy"]
     return [
-        check_presence("Content-Security-Policy", csp,
-                       "Deploy an enforcing policy and verify required script and resource sources."),
+        check_csp(csp, values["content-security-policy-report-only"]),
         check_framing(csp, values["x-frame-options"]),
         check_hsts(values["strict-transport-security"], https),
         check_value("X-Content-Type-Options", values["x-content-type-options"], {"nosniff"},
