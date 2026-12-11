@@ -1,0 +1,45 @@
+Python 3.9.6
+test_capture_requires_transport (test_headers.HeaderTests) ... ok
+test_duplicates_are_preserved_without_exporting_cookie (test_headers.HeaderTests) ... ok
+test_frame_ancestors_precedes_xfo (test_headers.HeaderTests) ... ok
+test_hsts_transport_and_duplicates (test_headers.HeaderTests) ... ok
+test_invalid_capture_is_rejected (test_headers.HeaderTests) ... ok
+test_offline_baseline_and_hardening (test_headers.HeaderTests) ... ok
+test_out_of_scope_urls_never_open_a_connection (test_headers.HeaderTests) ... ok
+test_report_only_csp_and_body_are_ignored (test_headers.HeaderTests) ... ok
+test_fixture_and_redirect (test_headers.LoopbackTests) ... 127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /baseline HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /hardened HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /redirect HTTP/1.1" 302 -
+ok
+test_report_only_and_broad_sources_have_distinct_explanations (test_report.ConfigurationReviewTests) ... ok
+test_html_cli_includes_evidence_summary (test_report.ReportTests) ... ok
+test_html_is_standalone_and_escapes_all_dynamic_text (test_report.ReportTests) ... ok
+test_legacy_json_matches_format_flag (test_report.ReportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.510s
+
+OK
+
+Python 3.12.16
+test_capture_requires_transport (test_headers.HeaderTests.test_capture_requires_transport) ... ok
+test_duplicates_are_preserved_without_exporting_cookie (test_headers.HeaderTests.test_duplicates_are_preserved_without_exporting_cookie) ... ok
+test_frame_ancestors_precedes_xfo (test_headers.HeaderTests.test_frame_ancestors_precedes_xfo) ... ok
+test_hsts_transport_and_duplicates (test_headers.HeaderTests.test_hsts_transport_and_duplicates) ... ok
+test_invalid_capture_is_rejected (test_headers.HeaderTests.test_invalid_capture_is_rejected) ... ok
+test_offline_baseline_and_hardening (test_headers.HeaderTests.test_offline_baseline_and_hardening) ... ok
+test_out_of_scope_urls_never_open_a_connection (test_headers.HeaderTests.test_out_of_scope_urls_never_open_a_connection) ... ok
+test_report_only_csp_and_body_are_ignored (test_headers.HeaderTests.test_report_only_csp_and_body_are_ignored) ... ok
+test_fixture_and_redirect (test_headers.LoopbackTests.test_fixture_and_redirect) ... 127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /baseline HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /hardened HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:36:21] "GET /redirect HTTP/1.1" 302 -
+ok
+test_report_only_and_broad_sources_have_distinct_explanations (test_report.ConfigurationReviewTests.test_report_only_and_broad_sources_have_distinct_explanations) ... ok
+test_html_cli_includes_evidence_summary (test_report.ReportTests.test_html_cli_includes_evidence_summary) ... ok
+test_html_is_standalone_and_escapes_all_dynamic_text (test_report.ReportTests.test_html_is_standalone_and_escapes_all_dynamic_text) ... ok
+test_legacy_json_matches_format_flag (test_report.ReportTests.test_legacy_json_matches_format_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.515s
+
+OK
